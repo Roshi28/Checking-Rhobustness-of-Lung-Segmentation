@@ -1,0 +1,5 @@
+class,precision,recall,f1,support
+left_upper,0.0,0.0,0.0,6
+left_lower,0.0,0.0,0.0,5
+right_upper,0.2608695652173913,1.0,0.41379310344827586,6
+right_lower,0.0,0.0,0.0,6

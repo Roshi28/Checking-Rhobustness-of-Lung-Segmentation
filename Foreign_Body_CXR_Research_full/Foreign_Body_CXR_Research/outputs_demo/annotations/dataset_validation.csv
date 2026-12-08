@@ -1,0 +1,6 @@
+image_id,split,category,cxr,mask,match_method,status,cxr_h,cxr_w,mask_h,mask_w,mask_foreground_fraction,notes
+covid_10,demo,all,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_10.png,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_10_1.png,suffix,ok,256,256,256,256,0.1985,
+covid_13,demo,all,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_13.png,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_13_1.png,suffix,ok,256,256,256,256,0.2417,
+covid_18,demo,all,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_18.png,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_18_1.png,suffix,ok,256,256,256,256,0.2411,
+covid_3,demo,all,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_3.png,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_3_1.png,suffix,ok,256,256,256,256,0.2017,
+covid_8,demo,all,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_8.png,/home/claude/Foreign_Body_CXR_Research/sample_data/covid_8_1.png,suffix,ok,256,256,256,256,0.1913,

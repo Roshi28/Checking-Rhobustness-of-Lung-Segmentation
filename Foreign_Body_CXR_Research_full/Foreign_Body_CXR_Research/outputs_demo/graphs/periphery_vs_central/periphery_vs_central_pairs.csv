@@ -1,0 +1,7 @@
+original_image,category,synthetic_image,match_score,shape,size,opacity,quadrant,norm_centroid_depth,Dice_diff,HD95_diff_px,synthetic_image_path
+covid_13,peripheral,covid_13__syn010,2,polygon,small,medium,right_upper,0.209148890823248,-0.0003237542031463,0.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_13__syn010.png
+covid_13,central,covid_13__syn014,2,polygon,medium,medium,right_upper,0.8615444206393787,-0.0003860013242167,0.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_13__syn014.png
+covid_3,peripheral,covid_3__syn016,2,elongated,large,high,left_upper,0.315728297049095,-0.0344247082063443,9.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_3__syn016.png
+covid_3,central,covid_3__syn015,2,circle,large,high,right_lower,0.9008466072778082,-0.0010041329251023,0.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_3__syn015.png
+covid_18,peripheral,covid_18__syn001,2,rectangle,small,high,left_lower,0.3194275628489514,6.030933019851581e-05,0.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_18__syn001.png
+covid_18,central,covid_18__syn023,2,ellipse,small,high,right_lower,0.8764567165337437,-0.0008675441194002,0.0,/home/claude/Foreign_Body_CXR_Research/outputs_demo/synthetic_images/demo/covid_18__syn023.png

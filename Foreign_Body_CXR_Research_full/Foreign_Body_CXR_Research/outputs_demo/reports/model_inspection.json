@@ -1,0 +1,69 @@
+{
+  "file": "/home/claude/Foreign_Body_CXR_Research/weights/lung_model.h5",
+  "file_size_mb": 97.8,
+  "keras_version_in_file": "3.13.2",
+  "backend_in_file": "tensorflow",
+  "training_loss": "combined_loss",
+  "input_shape": [
+    null,
+    160,
+    160,
+    3
+  ],
+  "output_shape": [
+    null,
+    160,
+    160,
+    1
+  ],
+  "n_layers": 168,
+  "n_parameters": 9331777,
+  "output_layer": "Conv2D",
+  "output_activation": "sigmoid",
+  "output_channels": 1,
+  "layer_type_counts": {
+    "InputLayer": 1,
+    "Conv2D": 39,
+    "BatchNormalization": 54,
+    "ReLU": 34,
+    "DepthwiseConv2D": 17,
+    "ZeroPadding2D": 4,
+    "Add": 10,
+    "Conv2DTranspose": 5,
+    "Concatenate": 4
+  },
+  "has_depthwise_conv_mobilenet_blocks": true,
+  "has_conv2d_transpose_decoder": true,
+  "has_skip_concatenations": true,
+  "mobilenetv2_block_names_present": true,
+  "checks": {
+    "input_160x160x3": true,
+    "single_channel_output": true,
+    "sigmoid_output": true,
+    "saved_loss_is_combined_loss": true,
+    "mobilenetv2_encoder_decoder": true
+  },
+  "preprocessing_evidence_from_training_script": {
+    "script_found": true,
+    "script": "/home/claude/Foreign_Body_CXR_Research/reference/MobileNetV2_training_script.py",
+    "clahe_found": true,
+    "clahe_args": "2.0, (8,8",
+    "img_size": "160",
+    "divide_by_255": true,
+    "channels_replicated": true,
+    "threshold_0_5": true,
+    "morph_close_open": true,
+    "morph_kernel": "np.ones((5,5)",
+    "nsd_delta_in_script": "2.0"
+  },
+  "empirical_preprocessing_check": {
+    "with_CLAHE (as in training script)": {
+      "n_images": 5,
+      "mean_dice": 0.9764189775248611
+    },
+    "without_CLAHE": {
+      "n_images": 5,
+      "mean_dice": 0.9727915890941453
+    }
+  }
+}

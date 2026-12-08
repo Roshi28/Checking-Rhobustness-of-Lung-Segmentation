@@ -1,0 +1,47 @@
+KEY FINDINGS - Synthetic foreign-body insertion & lung-segmentation robustness
+==============================================================================
+DEMONSTRATION RUN on 5 sample images - a software/pipeline test, NOT full-dataset results. Statistics are underpowered and must not be quoted as findings.
+
+1. DATA
+   Original CXRs evaluated: 5
+   Synthetic images requested: 120 | inserted OK: 118 | failed placement/QC (recorded, not hidden): 2
+
+2. SEGMENTATION ROBUSTNESS (existing lung_model.h5; same preprocessing & threshold for both conditions)
+   Dice  original 0.9764 -> modified 0.9751 | mean change -0.0015 (95% CI -0.0024 to -0.0007)
+   IoU   original 0.9541 -> modified 0.9516 | mean change -0.0028 (95% CI -0.0044 to -0.0012)
+   HD95  original 3.4260 px -> modified 3.7777 px | mean change 0.3852 px (95% CI 0.0569 to 0.7304)
+   NSD   original 0.9505 -> modified 0.9458 | mean change -0.0054 (95% CI -0.0079 to -0.0032)
+   Difference = modified - original. HD95: positive = worse boundary error; Dice/IoU/NSD: negative = worse.
+   NSD surface tolerance used: 2 px (configurable; not a clinically validated threshold).
+
+3. BY FOREIGN-BODY CHARACTERISTIC (mean Dice change, modified - original)
+   Shape              circle: -0.0024 (n=23) | ellipse: -0.0012 (n=20) | elongated: -0.0036 (n=18) | polygon: 0.0002 (n=31) | rectangle: -0.0016 (n=26)
+   Size               large: -0.0036 (n=45) | medium: -0.0003 (n=38) | small: -0.0001 (n=35)
+   Opacity            high: -0.0026 (n=36) | low: -0.0001 (n=43) | medium: -0.0020 (n=39)
+   Orientation        diagonal: -0.0007 (n=33) | horizontal: -0.0016 (n=40) | vertical: -0.0020 (n=45)
+   Quadrant           left_lower: -0.0004 (n=29) | left_upper: -0.0041 (n=30) | right_lower: -0.0011 (n=30) | right_upper: -0.0004 (n=29)
+   Boundary distance  central: -0.0001 (n=42) | intermediate: -0.0017 (n=70) | peripheral: -0.0088 (n=6)
+
+4. STATISTICS (variants clustered within original images)
+   Dice: Wilcoxon p = 0.0625, paired t p = 0.0384, Cohen's dz = -1.36, n originals = 5
+   IoU: Wilcoxon p = 0.0625, paired t p = 0.0380, Cohen's dz = -1.36, n originals = 5
+   HD95: Wilcoxon p = 0.1250, paired t p = 0.1197, Cohen's dz = 0.88, n originals = 5
+   NSD: Wilcoxon p = 0.0625, paired t p = 0.0172, Cohen's dz = -1.75, n originals = 5
+   Characteristic effects significant after Holm correction: 4 of 24 tests -> Dice~size; IoU~size; HD95~size; NSD~distance_category
+   Dice change vs normalised centroid depth: Spearman rho = 0.08 (cluster CI 0.00 to 0.25)
+
+5. BOUNDARY DISTANCE (Experiment C; pixels / normalised units only, no millimetres)
+   Min distance: mean 10.2 px (median 8.2); centroid distance: mean 18.3 px; normalised centroid depth mean 0.58
+   Categories: intermediate 70, central 42, peripheral 6
+
+6. QUADRANT CLASSIFICATION (Experiment B; image-only input)
+   Test images 23: accuracy 0.261, macro F1 0.103, weighted F1 0.108 (chance = 0.25)
+   NOTE: demo smoke test on a handful of images - NOT a valid performance estimate.
+   Backbone initial weights: none
+
+7. LIMITATIONS
+   - Synthetic objects are composited with a configurable alpha: NOT physically calibrated attenuation.
+   - Objects are inserted only inside lung quadrants using ground-truth masks (no tubes/lines/overlap with ribs or heart).
+   - Left/right uses the standard display convention (patient right = image left); verify with the laterality panels.
+   - Quadrant = lung bounding-box halves, an image-based convention, not an anatomical lobe segmentation.
+   - Pixel spacing unknown: all distances in pixels / normalised units.

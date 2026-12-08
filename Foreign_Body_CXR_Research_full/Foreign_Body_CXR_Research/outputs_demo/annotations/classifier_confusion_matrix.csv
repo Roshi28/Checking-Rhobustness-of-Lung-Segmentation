@@ -1,0 +1,5 @@
+true \ predicted,pred_left_upper,pred_left_lower,pred_right_upper,pred_right_lower
+true_left_upper,0,0,6,0
+true_left_lower,0,0,5,0
+true_right_upper,0,0,6,0
+true_right_lower,0,0,6,0

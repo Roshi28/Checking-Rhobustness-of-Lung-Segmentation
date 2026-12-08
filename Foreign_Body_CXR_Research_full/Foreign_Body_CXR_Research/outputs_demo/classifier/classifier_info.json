@@ -1,0 +1,22 @@
+{
+  "weights_used": "none",
+  "epochs_run": 4,
+  "n_train": 71,
+  "n_val": 24,
+  "input_names": [
+    "cxr_image"
+  ],
+  "input_shape": [
+    null,
+    160,
+    160,
+    3
+  ],
+  "classes": [
+    "left_upper",
+    "left_lower",
+    "right_upper",
+    "right_lower"
+  ],
+  "inputs_are_image_only": true
+}

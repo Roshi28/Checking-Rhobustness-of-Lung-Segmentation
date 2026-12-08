@@ -1,0 +1,237 @@
+21:17:02 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:17:34 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:17:34 | INFO    | === stage: inspect_model ===
+21:17:44 | INFO    | MODEL INSPECTION
+file                                   /home/claude/Foreign_Body_CXR_Research/weights...
+file_size_mb                                                                        97.8
+keras_version_in_file                                                             3.13.2
+backend_in_file                                                               tensorflow
+training_loss                                                              combined_loss
+input_shape                                                          [None, 160, 160, 3]
+output_shape                                                         [None, 160, 160, 1]
+n_layers                                                                             168
+n_parameters                                                                     9331777
+output_layer                                                                      Conv2D
+output_activation                                                                sigmoid
+output_channels                                                                        1
+has_depthwise_conv_mobilenet_blocks                                                 True
+has_conv2d_transpose_decoder                                                        True
+has_skip_concatenations                                                             True
+mobilenetv2_block_names_present                                                     True
+21:17:44 | INFO    | checks: {'input_160x160x3': True, 'single_channel_output': True, 'sigmoid_output': True, 'saved_loss_is_combined_loss': True, 'mobilenetv2_encoder_decoder': True}
+21:17:44 | INFO    | preprocessing evidence: {'script_found': True, 'script': '/home/claude/Foreign_Body_CXR_Research/reference/MobileNetV2_training_script.py', 'clahe_found': True, 'clahe_args': '2.0, (8,8', 'img_size': '160', 'divide_by_255': True, 'channels_replicated': True, 'threshold_0_5': True, 'morph_close_open': True, 'morph_kernel': 'np.ones((5,5)', 'nsd_delta_in_script': '2.0'}
+21:17:44 | INFO    | empirical preprocessing check: {'with_CLAHE (as in training script)': {'n_images': 5, 'mean_dice': 0.9764189775248611}, 'without_CLAHE': {'n_images': 5, 'mean_dice': 0.9727915890941453}}
+21:17:48 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:17:48 | INFO    | === stage: validate_dataset ===
+21:17:48 | INFO    | found 5 pairs; 0 scan issues
+21:17:48 | INFO    | validating pairs 1/5
+21:17:48 | INFO    | validating pairs 2/5
+21:17:48 | INFO    | validating pairs 3/5
+21:17:48 | INFO    | validating pairs 4/5
+21:17:48 | INFO    | validating pairs 5/5
+21:17:48 | INFO    | validation status counts: {'ok': 5}
+21:17:48 | INFO    | pairs per split: {'demo': 5}
+21:17:49 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:17:52 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:17:52 | INFO    | === stage: baseline ===
+21:17:53 | INFO    | baseline: 5 originals (0 already done)
+21:17:53 | INFO    | baseline batches 1/1
+21:17:57 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:17:57 | INFO    | === stage: generate_synthetic ===
+21:17:58 | INFO    | generating synthetic 1/5
+21:18:00 | INFO    | generating synthetic 2/5
+21:18:03 | INFO    | generating synthetic 3/5
+21:18:05 | INFO    | generating synthetic 4/5
+21:18:07 | INFO    | generating synthetic 5/5
+21:18:09 | INFO    | metadata rows: 120 | status: {'ok': 118, 'failed_placement': 2}
+21:18:09 | WARNING | Some insertions failed (kept in metadata with a failure_reason): {'object does not fit inside left_lower (shape=rectangle, size=large, orientation=horizontal)': 1, 'object does not fit inside right_upper (shape=elongated, size=large, orientation=horizontal)': 1}
+21:18:10 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:18:12 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:18:12 | INFO    | === stage: modified_segmentation ===
+21:18:13 | INFO    | modified: 118 synthetic images to segment (0 already done)
+21:18:13 | INFO    | modified batches 1/15
+21:18:16 | INFO    | modified batches 2/15
+21:18:19 | INFO    | modified batches 3/15
+21:18:22 | INFO    | modified batches 4/15
+21:18:24 | INFO    | modified batches 5/15
+21:18:27 | INFO    | modified batches 6/15
+21:18:30 | INFO    | modified batches 7/15
+21:18:32 | INFO    | modified batches 8/15
+21:18:35 | INFO    | modified batches 9/15
+21:18:38 | INFO    | modified batches 10/15
+21:18:41 | INFO    | modified batches 11/15
+21:18:43 | INFO    | modified batches 12/15
+21:18:46 | INFO    | modified batches 13/15
+21:18:49 | INFO    | modified batches 14/15
+21:18:51 | INFO    | modified batches 15/15
+21:18:56 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:18:56 | INFO    | === stage: boundary_distance ===
+21:18:56 | INFO    | boundary distance 1/118
+21:18:56 | INFO    | boundary distance 11/118
+21:18:56 | INFO    | boundary distance 22/118
+21:18:56 | INFO    | boundary distance 33/118
+21:18:56 | INFO    | boundary distance 44/118
+21:18:56 | INFO    | boundary distance 55/118
+21:18:57 | INFO    | boundary distance 66/118
+21:18:57 | INFO    | boundary distance 77/118
+21:18:57 | INFO    | boundary distance 88/118
+21:18:57 | INFO    | boundary distance 99/118
+21:18:57 | INFO    | boundary distance 110/118
+21:18:57 | INFO    | boundary distance 118/118
+21:18:57 | INFO    | boundary distances: 118 rows, categories {'intermediate': 70, 'central': 42, 'peripheral': 6}
+21:19:00 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:19:03 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:19:03 | INFO    | === stage: train_classifier ===
+21:19:03 | INFO    | classifier manifest split sizes: {'train': 71, 'val': 24, 'test': 23}
+21:19:04 | INFO    | training classifier: 71 train / 24 val images, 4 epochs, batch 16 (CPU-friendly)
+21:19:18 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:19:21 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:19:21 | INFO    | === stage: evaluate_classifier ===
+21:19:25 | INFO    | classifier test metrics:
+   n_test_images  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1  chance_level_accuracy
+0             23    0.2609           0.0652          0.25    0.1034       0.1079                   0.25
+21:19:26 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:19:26 | INFO    | === stage: statistical_analysis ===
+21:19:32 | INFO    | paired results: 118 rows from 5 originals
+21:19:32 | INFO    | overall paired tests:
+  metric  n_originals  mean_diff  wilcoxon_p  paired_t_p
+0   Dice            5    -0.0015      0.0625      0.0384
+1    IoU            5    -0.0028      0.0625      0.0380
+2   HD95            5     0.3805      0.1250      0.1197
+3    NSD            5    -0.0054      0.0625      0.0172
+21:19:33 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:19:33 | INFO    | === stage: export_results ===
+21:19:52 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Segmentation_Results.xlsx
+21:19:52 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Foreign_Body_Analysis.xlsx
+21:19:52 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Classification_Results.xlsx
+21:19:52 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Presentation_Results_Summary.docx
+21:19:53 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Key_Findings.txt
+21:20:25 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:20:25 | WARNING | --force: deleting previous output paired_results.csv
+21:20:25 | WARNING | --force: deleting previous output stats_overall_paired.csv
+21:20:25 | WARNING | --force: deleting previous output stats_factor_tests.csv
+21:20:25 | WARNING | --force: deleting previous output stats_correlations.csv
+21:20:25 | INFO    | === stage: statistical_analysis ===
+21:20:29 | INFO    | paired results: 118 rows from 5 originals
+21:20:29 | INFO    | overall paired tests:
+  metric  n_originals  mean_diff  wilcoxon_p  paired_t_p
+0   Dice            5    -0.0015      0.0625      0.0384
+1    IoU            5    -0.0028      0.0625      0.0380
+2   HD95            5     0.3805      0.1250      0.1197
+3    NSD            5    -0.0054      0.0625      0.0172
+21:20:34 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:20:34 | INFO    | === stage: export_results ===
+21:20:54 | WARNING | overwriting existing workbook Segmentation_Results.xlsx (previous export replaced)
+21:20:54 | WARNING | overwriting existing workbook Foreign_Body_Analysis.xlsx (previous export replaced)
+21:20:54 | WARNING | overwriting existing workbook Classification_Results.xlsx (previous export replaced)
+21:20:54 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Segmentation_Results.xlsx
+21:20:54 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Foreign_Body_Analysis.xlsx
+21:20:54 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Classification_Results.xlsx
+21:20:55 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Presentation_Results_Summary.docx
+21:20:55 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Key_Findings.txt
+21:22:32 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:22:35 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:22:35 | INFO    | === stage: baseline ===
+21:22:36 | INFO    | baseline: 5 originals (0 already done)
+21:22:43 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:22:46 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:22:46 | INFO    | === stage: inspect_model ===
+21:22:53 | INFO    | MODEL INSPECTION
+file                                   /home/claude/Foreign_Body_CXR_Research/weights...
+file_size_mb                                                                        97.8
+keras_version_in_file                                                             3.13.2
+backend_in_file                                                               tensorflow
+training_loss                                                              combined_loss
+input_shape                                                          [None, 160, 160, 3]
+output_shape                                                         [None, 160, 160, 1]
+n_layers                                                                             168
+n_parameters                                                                     9331777
+output_layer                                                                      Conv2D
+output_activation                                                                sigmoid
+output_channels                                                                        1
+has_depthwise_conv_mobilenet_blocks                                                 True
+has_conv2d_transpose_decoder                                                        True
+has_skip_concatenations                                                             True
+mobilenetv2_block_names_present                                                     True
+21:22:53 | INFO    | checks: {'input_160x160x3': True, 'single_channel_output': True, 'sigmoid_output': True, 'saved_loss_is_combined_loss': True, 'mobilenetv2_encoder_decoder': True}
+21:22:53 | INFO    | preprocessing evidence: {'script_found': True, 'script': '/home/claude/Foreign_Body_CXR_Research/reference/MobileNetV2_training_script.py', 'clahe_found': True, 'clahe_args': '2.0, (8,8', 'img_size': '160', 'divide_by_255': True, 'channels_replicated': True, 'threshold_0_5': True, 'morph_close_open': True, 'morph_kernel': 'np.ones((5,5)', 'nsd_delta_in_script': '2.0'}
+21:22:53 | INFO    | empirical preprocessing check: {'with_CLAHE (as in training script)': {'n_images': 5, 'mean_dice': 0.9764189775248611}, 'without_CLAHE': {'n_images': 5, 'mean_dice': 0.9727915890941453}}
+21:22:53 | INFO    | === stage: validate_dataset ===
+21:22:53 | INFO    | found 5 pairs; 0 scan issues
+21:22:53 | INFO    | validation status counts: {'ok': 5}
+21:22:53 | INFO    | pairs per split: {'demo': 5}
+21:22:53 | WARNING | Stage 'baseline' is already complete - skipping (use --force to recompute and overwrite).
+21:22:53 | INFO    | === stage: generate_synthetic ===
+21:23:04 | INFO    | metadata rows: 120 | status: {'ok': 118, 'failed_placement': 2}
+21:23:04 | WARNING | Some insertions failed (kept in metadata with a failure_reason): {'object does not fit inside left_lower (shape=rectangle, size=large, orientation=horizontal)': 1, 'object does not fit inside right_upper (shape=elongated, size=large, orientation=horizontal)': 1}
+21:23:04 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:23:04 | INFO    | === stage: modified_segmentation ===
+21:23:05 | INFO    | modified: 118 synthetic images to segment (0 already done)
+21:23:45 | INFO    | === stage: boundary_distance ===
+21:23:45 | INFO    | boundary distances: 118 rows, categories {'intermediate': 70, 'central': 42, 'peripheral': 6}
+21:23:45 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:23:45 | INFO    | === stage: train_classifier ===
+21:23:45 | INFO    | classifier manifest split sizes: {'train': 71, 'val': 24, 'test': 23}
+21:23:46 | INFO    | training classifier: 71 train / 24 val images, 4 epochs, batch 16 (CPU-friendly)
+21:23:58 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:23:58 | INFO    | === stage: evaluate_classifier ===
+21:24:02 | INFO    | classifier test metrics:
+   n_test_images  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1  chance_level_accuracy
+0             23    0.2609           0.0652          0.25    0.1034       0.1079                   0.25
+21:24:02 | INFO    | === stage: statistical_analysis ===
+21:24:06 | INFO    | paired results: 118 rows from 5 originals
+21:24:06 | INFO    | overall paired tests:
+  metric  n_originals  mean_diff  wilcoxon_p  paired_t_p
+0   Dice            5    -0.0015      0.0625      0.0384
+1    IoU            5    -0.0028      0.0625      0.0380
+2   HD95            5     0.3805      0.1250      0.1197
+3    NSD            5    -0.0054      0.0625      0.0172
+21:24:06 | INFO    | === stage: export_results ===
+21:24:26 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Segmentation_Results.xlsx
+21:24:26 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Foreign_Body_Analysis.xlsx
+21:24:26 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Classification_Results.xlsx
+21:24:27 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Presentation_Results_Summary.docx
+21:24:27 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Key_Findings.txt
+21:24:34 | INFO    | mode: DEMO | dataset: /home/claude/Foreign_Body_CXR_Research/sample_data | outputs: /home/claude/Foreign_Body_CXR_Research/outputs_demo
+21:24:37 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+21:24:37 | INFO    | === stage: inspect_model ===
+21:24:44 | INFO    | MODEL INSPECTION
+file                                   /home/claude/Foreign_Body_CXR_Research/weights...
+file_size_mb                                                                        97.8
+keras_version_in_file                                                             3.13.2
+backend_in_file                                                               tensorflow
+training_loss                                                              combined_loss
+input_shape                                                          [None, 160, 160, 3]
+output_shape                                                         [None, 160, 160, 1]
+n_layers                                                                             168
+n_parameters                                                                     9331777
+output_layer                                                                      Conv2D
+output_activation                                                                sigmoid
+output_channels                                                                        1
+has_depthwise_conv_mobilenet_blocks                                                 True
+has_conv2d_transpose_decoder                                                        True
+has_skip_concatenations                                                             True
+mobilenetv2_block_names_present                                                     True
+21:24:44 | INFO    | checks: {'input_160x160x3': True, 'single_channel_output': True, 'sigmoid_output': True, 'saved_loss_is_combined_loss': True, 'mobilenetv2_encoder_decoder': True}
+21:24:44 | INFO    | preprocessing evidence: {'script_found': True, 'script': '/home/claude/Foreign_Body_CXR_Research/reference/MobileNetV2_training_script.py', 'clahe_found': True, 'clahe_args': '2.0, (8,8', 'img_size': '160', 'divide_by_255': True, 'channels_replicated': True, 'threshold_0_5': True, 'morph_close_open': True, 'morph_kernel': 'np.ones((5,5)', 'nsd_delta_in_script': '2.0'}
+21:24:44 | INFO    | empirical preprocessing check: {'with_CLAHE (as in training script)': {'n_images': 5, 'mean_dice': 0.9764189775248611}, 'without_CLAHE': {'n_images': 5, 'mean_dice': 0.9727915890941453}}
+21:24:44 | INFO    | === stage: validate_dataset ===
+21:24:44 | INFO    | found 5 pairs; 0 scan issues
+21:24:44 | INFO    | validation status counts: {'ok': 5}
+21:24:44 | INFO    | pairs per split: {'demo': 5}
+21:24:44 | WARNING | Stage 'baseline' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'generate_synthetic' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'modified_segmentation' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'boundary_distance' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'train_classifier' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'evaluate_classifier' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | WARNING | Stage 'statistical_analysis' is already complete - skipping (use --force to recompute and overwrite).
+21:24:44 | INFO    | === stage: export_results ===
+21:25:04 | WARNING | overwriting existing workbook Segmentation_Results.xlsx (previous export replaced)
+21:25:04 | WARNING | overwriting existing workbook Foreign_Body_Analysis.xlsx (previous export replaced)
+21:25:04 | WARNING | overwriting existing workbook Classification_Results.xlsx (previous export replaced)
+21:25:05 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Segmentation_Results.xlsx
+21:25:05 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Foreign_Body_Analysis.xlsx
+21:25:05 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/excel/Classification_Results.xlsx
+21:25:05 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Presentation_Results_Summary.docx
+21:25:05 | INFO    | wrote /home/claude/Foreign_Body_CXR_Research/outputs_demo/reports/Key_Findings.txt
