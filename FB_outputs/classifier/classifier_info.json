@@ -1,0 +1,22 @@
+{
+  "weights_used": "imagenet",
+  "epochs_run": 14,
+  "n_train": 3360,
+  "n_val": 719,
+  "input_names": [
+    "cxr_image"
+  ],
+  "input_shape": [
+    null,
+    160,
+    160,
+    3
+  ],
+  "classes": [
+    "left_upper",
+    "left_lower",
+    "right_upper",
+    "right_lower"
+  ],
+  "inputs_are_image_only": true
+}

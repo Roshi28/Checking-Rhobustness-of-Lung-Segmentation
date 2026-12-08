@@ -1,0 +1,4 @@
+split,left_upper,left_lower,right_upper,right_lower,total
+test,180,180,180,180,720
+train,840,840,840,840,3360
+val,180,179,180,180,719

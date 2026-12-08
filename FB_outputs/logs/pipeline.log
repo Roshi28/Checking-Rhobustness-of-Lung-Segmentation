@@ -1,0 +1,76 @@
+07:00:40 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+07:00:40 | INFO    | === stage: validate_dataset ===
+07:00:41 | INFO    | found 200 pairs; 0 scan issues
+07:00:48 | INFO    | validation status counts: {'ok': 200}
+07:00:48 | INFO    | pairs per split: {'all': 200}
+07:00:49 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+07:00:52 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+07:00:52 | INFO    | === stage: baseline ===
+07:00:54 | INFO    | baseline: 200 originals (0 already done)
+07:02:17 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+07:02:17 | INFO    | === stage: generate_synthetic ===
+07:29:14 | INFO    | metadata rows: 4800 | status: {'ok': 4799, 'failed_placement': 1}
+07:29:14 | WARNING | Some insertions failed (kept in metadata with a failure_reason): {'object does not fit inside left_lower (shape=elongated, size=large, orientation=vertical)': 1}
+07:29:15 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+07:29:17 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+07:29:17 | INFO    | === stage: modified_segmentation ===
+07:29:19 | INFO    | modified: 4799 synthetic images to segment (0 already done)
+08:01:34 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+08:01:34 | INFO    | === stage: boundary_distance ===
+08:13:34 | INFO    | boundary distances: 4799 rows, categories {'intermediate': 2568, 'peripheral': 1218, 'central': 1013}
+08:13:35 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+08:13:37 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+08:13:37 | INFO    | === stage: train_classifier ===
+08:13:51 | INFO    | classifier manifest split sizes: {'train': 3360, 'test': 720, 'val': 719}
+08:13:51 | INFO    | --manifest-only: manifest written, training postponed (run later on CPU or Colab).
+09:58:40 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+09:58:43 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+09:58:43 | INFO    | === stage: train_classifier ===
+09:58:43 | INFO    | using existing classifier manifest (4799 rows)
+09:58:43 | INFO    | classifier manifest split sizes: {'train': 3360, 'test': 720, 'val': 719}
+09:58:46 | INFO    | training classifier: 3360 train / 719 val images, 15 epochs, batch 16 (CPU-friendly)
+10:03:02 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+10:03:02 | INFO    | device: CPU (TF 2.22.0, Keras 3.15.1)
+10:03:02 | INFO    | === stage: evaluate_classifier ===
+10:03:06 | INFO    | classifier test metrics:
+   n_test_images  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1  chance_level_accuracy
+0            720    0.4611            0.465        0.4611    0.4588       0.4588                   0.25
+10:03:08 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+10:03:08 | INFO    | === stage: statistical_analysis ===
+10:03:30 | INFO    | paired results: 4799 rows from 200 originals
+10:03:30 | INFO    | overall paired tests:
+  metric  n_originals  mean_diff  wilcoxon_p  paired_t_p
+0   Dice          200    -0.0014      0.0000      0.0000
+1    IoU          200    -0.0019      0.0000      0.0000
+2   HD95          200     0.2035      0.0031      0.0005
+3    NSD          200    -0.0009      0.0000      0.0000
+10:03:31 | INFO    | mode: FULL | dataset: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/pediatric_normal_single/pediatric_normal_single | outputs: /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs
+10:03:31 | INFO    | === stage: export_results ===
+10:03:51 | INFO    | wrote /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs/excel/Segmentation_Results.xlsx
+10:03:53 | INFO    | wrote /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs/excel/Foreign_Body_Analysis.xlsx
+10:03:53 | INFO    | wrote /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs/excel/Classification_Results.xlsx
+10:03:54 | INFO    | wrote /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs/reports/Presentation_Results_Summary.docx
+10:03:54 | INFO    | wrote /mnt/c/Users/Student2/Desktop/capstone_LP_03/roshini/FB_outputs/reports/Key_Findings.txt
+13:42:24 | INFO    | mode: FULL | dataset: D:\capstone_imp\FBA\pediatric_normal_single\pediatric_normal_single | outputs: D:\capstone_imp\FBA\FB_outputs\FB_outputs
+13:42:24 | INFO    | === stage: validate_dataset ===
+13:42:24 | INFO    | found 200 pairs; 0 scan issues
+13:42:36 | INFO    | validation status counts: {'ok': 200}
+13:42:36 | INFO    | pairs per split: {'all': 200}
+14:07:24 | INFO    | mode: FULL | dataset: D:\capstone_imp\FBA\pediatric_normal_single\pediatric_normal_single | outputs: D:\capstone_imp\FBA\FB_outputs\FB_outputs
+14:07:24 | WARNING | Stage 'baseline' is already complete - skipping (use --force to recompute and overwrite).
+14:07:24 | INFO    | === stage: boundary_generate ===
+14:31:33 | INFO    | boundary metadata rows: 4800 | status {'ok': 4800} | per overlap {25: 1600, 50: 1600, 75: 1600}
+14:32:00 | INFO    | device: CPU (TF 2.22.0, Keras 3.16.0)
+14:32:00 | INFO    | === stage: boundary_segmentation ===
+14:32:01 | INFO    | modified: 4800 synthetic images to segment (0 already done)
+15:37:33 | INFO    | === stage: boundary_statistics ===
+15:38:24 | INFO    | paired rows: 4800 from 200 originals
+15:38:24 | INFO    | mean metric change by overlap:
+             Dice_diff  IoU_diff  HD95_diff  NSD_diff
+overlap_pct                                          
+25             -0.0004   -0.0005     0.0700   -0.0022
+50             -0.0009   -0.0013     0.1081   -0.0032
+75             -0.0015   -0.0022     0.2907   -0.0035
+15:38:24 | INFO    | === stage: boundary_export ===
+15:39:30 | INFO    | wrote D:\capstone_imp\FBA\FB_outputs\FB_outputs\excel\Boundary_Overlap_Results.xlsx
+15:39:30 | INFO    | wrote D:\capstone_imp\FBA\FB_outputs\FB_outputs\reports\Boundary_Overlap_Key_Findings.txt

@@ -1,0 +1,45 @@
+KEY FINDINGS - foreign bodies CROSSING the lung boundary (25% / 50% / 75% overlap)
+================================================================================
+Full-dataset run.
+Overlap meaning: 'inside' (% of object area INSIDE the lung)
+
+1. DATA: 200 original CXRs; 4800 images requested; 4800 inserted OK; 0 failed (kept in metadata). Achieved overlap within +/-0.04 of target.
+
+2. METRICS BY OVERLAP LEVEL (mean original -> mean modified; change = modified - original; 95% cluster CI)
+   Overlap 25% (n=1600):
+     Dice  0.8084 -> 0.8080 | change -0.0004 (CI -0.0005 to -0.0003) | median change -0.0001
+     IoU   0.6816 -> 0.6811 | change -0.0005 (CI -0.0006 to -0.0004) | median change -0.0001
+     HD95  231.7477 -> 231.8177 px | change 0.0700 px (CI -0.0032 to 0.1518) | median change 0.0000
+     NSD   0.1947 -> 0.1926 | change -0.0022 (CI -0.0026 to -0.0018) | median change -0.0006
+   Overlap 50% (n=1600):
+     Dice  0.8084 -> 0.8075 | change -0.0009 (CI -0.0011 to -0.0008) | median change -0.0002
+     IoU   0.6816 -> 0.6803 | change -0.0013 (CI -0.0015 to -0.0011) | median change -0.0003
+     HD95  231.7477 -> 231.8558 px | change 0.1081 px (CI 0.0196 to 0.2049) | median change 0.0000
+     NSD   0.1947 -> 0.1916 | change -0.0032 (CI -0.0036 to -0.0027) | median change -0.0011
+   Overlap 75% (n=1600):
+     Dice  0.8084 -> 0.8069 | change -0.0015 (CI -0.0017 to -0.0013) | median change -0.0004
+     IoU   0.6816 -> 0.6795 | change -0.0022 (CI -0.0024 to -0.0019) | median change -0.0005
+     HD95  231.7477 -> 232.0384 px | change 0.2907 px (CI 0.1559 to 0.4242) | median change 0.0000
+     NSD   0.1947 -> 0.1912 | change -0.0035 (CI -0.0040 to -0.0030) | median change -0.0016
+
+3. STATISTICS
+   25% Dice: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.55
+   25% IoU: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.58
+   25% HD95: Wilcoxon p = 0.1820 (Holm 0.1820), dz = 0.13
+   25% NSD: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.78
+   50% Dice: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.97
+   50% IoU: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.97
+   50% HD95: Wilcoxon p = 0.0326 (Holm 0.0652), dz = 0.16
+   50% NSD: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.93
+   75% Dice: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -1.09
+   75% IoU: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -1.10
+   75% HD95: Wilcoxon p = 0.0000 (Holm 0.0000), dz = 0.30
+   75% NSD: Wilcoxon p = 0.0000 (Holm 0.0000), dz = -0.97
+   Overlap-level effect on Dice: p = 0.0005 (Holm 0.0140)
+   Overlap-level effect on IoU: p = 0.0005 (Holm 0.0140)
+   Overlap-level effect on HD95: p = 0.0025 (Holm 0.0200)
+   Overlap-level effect on NSD: p = 0.0005 (Holm 0.0140)
+   Dice change vs share inside lung: Spearman rho = -0.11 (cluster CI -0.14 to -0.09)
+
+LIMITATIONS: synthetic compositing (not real attenuation); objects only in lung-adjacent positions defined by the lung mask; quadrant = bounding-box halves;
+left/right by standard display convention; pixel spacing unknown (all distances in pixels); significance with many images does not imply a large effect.

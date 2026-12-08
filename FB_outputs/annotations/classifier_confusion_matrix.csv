@@ -1,0 +1,5 @@
+true \ predicted,pred_left_upper,pred_left_lower,pred_right_upper,pred_right_lower
+true_left_upper,71,53,42,14
+true_left_lower,21,103,24,32
+true_right_upper,46,40,66,28
+true_right_lower,21,48,19,92
